@@ -1,3 +1,13 @@
 @import "tailwindcss";
 
 @import "./styling/variables/colours.css";
+
+@layer base {
+  body {
+    @apply text-grey--dark;
+  }
+
+  h1 {
+    @apply text-5xl;
+  }
+}
