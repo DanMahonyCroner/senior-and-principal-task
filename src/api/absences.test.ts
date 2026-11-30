@@ -4,7 +4,7 @@ import { server, API_URL } from "@/test/server";
 import { getAbsences, getConflict } from "@/api/absences";
 
 describe("getAbsences", () => {
-	it("returns absences ,apped for the UI", async () => {
+	it("returns absences , mapped for the UI", async () => {
 		const result = await getAbsences();
 
 		expect(result).toEqual([
