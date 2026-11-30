@@ -43,5 +43,14 @@ describe("getAbsences", () => {
 });
 
 describe("getConflict", () => {
-	it("returns true when an absence has conflicts", async () => {});
+	it("returns true when an absence has conflicts", async () => {
+		const result = await getConflict(1);
+
+		expect(result).toEqual(true);
+	});
+	it("returns false when an absence has no conflicts", async () => {
+		const result = await getConflict(2);
+
+		expect(result).toEqual(false);
+	});
 });
