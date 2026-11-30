@@ -35,9 +35,22 @@ export const absences: AbsenceDTO[] = [
 	},
 ];
 
+export const conflictsById: Record<string, boolean> = {
+	"1": true,
+	"2": false,
+};
+
 const handlers = [
 	http.get(`${API_URL}/absences`, () => HttpResponse.json(absences)),
-	http.get(`${API_URL}/conflict/:id`, () => HttpResponse.json({ conflicts: false })),
+	http.get<{ id: string }>(`${API_URL}/conflict/:id`, ({ params }) => {
+		const conflicts = conflictsById[params.id];
+
+		if (conflicts === undefined) {
+			return new HttpResponse(null, { status: 400 });
+		}
+
+		return HttpResponse.json({ conflicts });
+	}),
 ];
 
 export const server = setupServer(...handlers);
