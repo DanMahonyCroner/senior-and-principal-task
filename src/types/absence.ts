@@ -1,9 +1,23 @@
-export type AbsenceType = "ANNUAL_LEAVE" | "MEDICAL";
+export type AbsenceType = "SICKNESS" | "ANNUAL_LEAVE" | "MEDICAL";
 
-export type Absence = {
-  startDate: string;
-  endDate: string;
-  employeeName: string;
-  status: boolean;
-  type: AbsenceType;
-}
+export type Employee = {
+	id: string;
+	firstName: string;
+	lastName: string;
+};
+
+export type AbsenceDTO = {
+	id: number;
+	startDate: string;
+	days: number;
+	type: AbsenceType;
+	employee: Employee;
+	status: boolean;
+};
+export type Absence = Omit<AbsenceDTO, "days" | "employee" | "startDate"> & {
+	endDate: Date;
+	employeeName: string;
+	employeeId: string;
+	startDate: Date;
+	conflicts: boolean;
+};
