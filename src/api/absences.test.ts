@@ -23,6 +23,7 @@ describe("getAbsences", () => {
 				id: 2,
 				startDate: new Date("2026-11-02T00:00:00.000Z"),
 				endDate: new Date("2026-11-06T00:00:00.000Z"),
+				type: "ANNUAL_LEAVE",
 				status: true,
 				employeeId: "e2",
 				employeeName: "Dan Mahony",
