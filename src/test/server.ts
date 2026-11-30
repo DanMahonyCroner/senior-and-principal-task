@@ -46,10 +46,10 @@ const handlers = [
 		const conflicts = conflictsById[params.id];
 
 		if (conflicts === undefined) {
-			return new HttpResponse(null, { status: 400 });
+			return new HttpResponse(null, { status: 500 });
 		}
 
-		return HttpResponse.json({ conflicts });
+		return HttpResponse.json({ conflict: conflicts });
 	}),
 ];
 
