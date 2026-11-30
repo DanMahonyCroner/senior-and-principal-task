@@ -1,0 +1,43 @@
+import { http, HttpResponse } from "msw";
+import { setupServer } from "msw/node";
+import type { AbsenceDTO } from "@/types/absence";
+
+export const API_URL = import.meta.env.VITE_API_URL;
+
+if (!API_URL) {
+	throw new Error("API_URL is not set, add it to your environment varables");
+}
+
+export const absences: AbsenceDTO[] = [
+	{
+		id: 1,
+		startDate: "2026-10-01T00:00:00.000Z",
+		days: 3,
+		type: "SICKNESS",
+		status: true,
+		employee: {
+			id: "e1",
+			firstName: "Matt",
+			lastName: "Barnsley",
+		},
+	},
+	{
+		id: 2,
+		startDate: "2026-11-02T00:00:00.000Z",
+		days: 5,
+		type: "ANNUAL_LEAVE",
+		status: true,
+		employee: {
+			id: "e2",
+			firstName: "Dan",
+			lastName: "Mahony",
+		},
+	},
+];
+
+const handlers = [
+	http.get(`${API_URL}/absences`, () => HttpResponse.json(absences)),
+	http.get(`${API_URL}/conflict/:id`, () => HttpResponse.json({ conflicts: false })),
+];
+
+export const server = setupServer(...handlers);
