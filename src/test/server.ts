@@ -1,8 +1,7 @@
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import type { AbsenceDTO } from "@/types/absence";
-
-export const API_URL = import.meta.env.VITE_API_URL;
+import { API_URL } from "@/config";
 
 if (!API_URL) {
 	throw new Error("API_URL is not set, add it to your environment varables");
