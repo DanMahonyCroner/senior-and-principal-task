@@ -62,10 +62,38 @@ const AbsenceGrid = () => {
 		return <p>{error}</p>;
 	}
 	return (
-		<>
-			<p>Grid goes here</p>
-			{JSON.stringify(absences)}
-		</>
+		<div className="mt-8 overflow-x-auto">
+			<table className="block w-full text-left text-sm lg:table">
+				<caption className="sr-only">Absences</caption>
+				<thead className="hidden bg-croner-blue--dark text-white lg:table-header-group">
+					<tr>
+						{columns.map((column) => (
+							<th key={column.label} scope="col" className="px-4 py-3 font-semibold">
+								{column.label}
+							</th>
+						))}
+					</tr>
+				</thead>
+				<tbody className="block lg:table-row-group">
+					{absences.map((absence) => (
+						<tr
+							key={absence.id}
+							className="mb-4 block rounded-lg border border-gray-200 py-2 shadow-sm lg:mb-0 lg:table-row lg:rounded-none lg:border-x-0 lg:border-t-0 lg:py-0 lg:shadow-none lg:even:bg-gray-50"
+						>
+							{columns.map((column) => (
+								<td
+									key={column.label}
+									className="flex justify-between gap-4 px-4 py-1.5 lg:table-cell lg:py-3"
+								>
+									<span className="font-semibold lg:hidden">{column.label}</span>
+									<span>{column.render(absence)}</span>
+								</td>
+							))}
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
 	);
 };
 
