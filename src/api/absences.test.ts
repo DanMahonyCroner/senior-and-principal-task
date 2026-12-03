@@ -16,7 +16,7 @@ describe("getAbsences", () => {
 				// End date assumed to be last day of absence, rather than first day back
 				endDate: new Date("2026-10-05T00:00:00.000Z"),
 				conflicts: true,
-				type: "SICKNESS",
+				absenceType: "SICKNESS",
 				status: true,
 				employeeId: "e1",
 				employeeName: "Matt Barnsley",
@@ -26,7 +26,7 @@ describe("getAbsences", () => {
 				startDate: new Date("2026-11-02T00:00:00.000Z"),
 				endDate: new Date("2026-11-06T00:00:00.000Z"),
 				conflicts: false,
-				type: "ANNUAL_LEAVE",
+				absenceType: "ANNUAL_LEAVE",
 				status: true,
 				employeeId: "e2",
 				employeeName: "Dan Mahony",

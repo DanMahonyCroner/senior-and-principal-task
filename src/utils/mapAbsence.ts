@@ -7,7 +7,7 @@ export const mapAbsence = (dto: AbsenceDTO, conflicts: boolean): Absence => {
 
 	return {
 		id: dto.id,
-		type: dto.type,
+		absenceType: dto.absenceType,
 		status: dto.status,
 		startDate,
 		endDate: getEndDate(startDate, dto.days),

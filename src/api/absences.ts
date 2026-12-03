@@ -28,7 +28,7 @@ export const getAbsences = async (): Promise<Absence[]> => {
 };
 
 export const getConflicts = async (absenceId: number): Promise<boolean> => {
-	const result = await request<{ conflicts: boolean }>(`/conflicts/${absenceId}`);
+	const result = await request<{ conflicts: boolean }>(`/conflict/${absenceId}`);
 
 	return result.conflicts;
 };

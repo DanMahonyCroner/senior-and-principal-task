@@ -10,7 +10,7 @@ export type AbsenceDTO = {
 	id: number;
 	startDate: string;
 	days: number;
-	type: AbsenceType;
+	absenceType: AbsenceType;
 	employee: Employee;
 	status: boolean;
 };
