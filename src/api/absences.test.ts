@@ -15,6 +15,7 @@ describe("getAbsences", () => {
 				// 3 days but should skip weekend days.
 				// End date assumed to be last day of absence, rather than first day back
 				endDate: new Date("2026-10-05T00:00:00.000Z"),
+				conflicts: true,
 				type: "SICKNESS",
 				status: true,
 				employeeId: "e1",
@@ -24,6 +25,7 @@ describe("getAbsences", () => {
 				id: 2,
 				startDate: new Date("2026-11-02T00:00:00.000Z"),
 				endDate: new Date("2026-11-06T00:00:00.000Z"),
+				conflicts: false,
 				type: "ANNUAL_LEAVE",
 				status: true,
 				employeeId: "e2",
@@ -46,12 +48,12 @@ describe("getAbsences", () => {
 
 describe("getConflict", () => {
 	it("returns true when an absence has conflicts", async () => {
-		const result = await getConflict(1);
+		const result = await getConflicts(1);
 
 		expect(result).toEqual(true);
 	});
 	it("returns false when an absence has no conflicts", async () => {
-		const result = await getConflict(2);
+		const result = await getConflicts(2);
 
 		expect(result).toEqual(false);
 	});
