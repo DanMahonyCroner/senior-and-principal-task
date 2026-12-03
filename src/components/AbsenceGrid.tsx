@@ -17,16 +17,35 @@ const formatDate = (date: Date) => format(date, "d MMM yyyy");
 type Column = {
 	label: string;
 	render: (absence: Absence) => ReactNode;
+	sortOn?: keyof Absence;
+};
+
+type SortDirection = "asc" | "desc";
+
+// Field to sort by and direction
+type SortDetails = { key: keyof Absence; direction: SortDirection };
+
+// Compare values for the column. Convert dates to numbers if it is of Date type
+const compareValues = (a: Absence[keyof Absence], b: Absence[keyof Absence]): number => {
+	return typeof a === "string" && typeof b === "string"
+		? a.localeCompare(b, undefined, { sensitivity: "base", numeric: true })
+		: Number(a) - Number(b); // converts Dates to numbers
+};
+
+const sortTable = (absences: Absence[], { key, direction }: SortDetails): Absence[] => {
+	const modifier = direction === "asc" ? 1 : -1;
+
+	return absences.toSorted((a, b) => compareValues(a[key], b[key]) * modifier);
 };
 
 // Array of columns including renderer
 const columns: Column[] = [
 	{ label: "ID", render: (a) => a.id },
-	{ label: "Employee", render: (a) => a.employeeName },
+	{ label: "Employee", render: (a) => a.employeeName, sortOn: "employeeName" },
 	{ label: "Employee ID", render: (a) => a.employeeId },
-	{ label: "Type", render: (a) => absenceTypeLabels[a.absenceType] },
-	{ label: "Start date", render: (a) => formatDate(a.startDate) },
-	{ label: "End date", render: (a) => formatDate(a.endDate) },
+	{ label: "Type", render: (a) => absenceTypeLabels[a.absenceType], sortOn: "absenceType" },
+	{ label: "Start date", render: (a) => formatDate(a.startDate), sortOn: "startDate" },
+	{ label: "End date", render: (a) => formatDate(a.endDate), sortOn: "endDate" },
 	{ label: "Status", render: (a) => (a.status ? "Approved" : "Pending") },
 	{
 		label: "Conflicts",
@@ -42,7 +61,19 @@ const columns: Column[] = [
 const AbsenceGrid = () => {
 	const [absences, setAbsences] = useState<Absence[]>([]);
 	const [error, setError] = useState<string | null>(null);
+	const [sort, setSort] = useState<SortDetails | null>(null);
 
+	const handleSort = (key: keyof Absence) => {
+		setSort((current) => {
+			return current?.key === key && current.direction === "asc"
+				? { key, direction: "desc" }
+				: { key, direction: "asc" };
+		});
+	};
+
+	const rows = sort ? sortTable(absences, sort) : absences;
+
+	// Get initial absences. Set error if failed
 	useEffect(() => {
 		let ignore = false;
 		getAbsences()
@@ -71,15 +102,31 @@ const AbsenceGrid = () => {
 				<caption className="sr-only">Absences</caption>
 				<thead className="hidden bg-croner-blue--dark text-white lg:table-header-group">
 					<tr>
-						{columns.map((column) => (
-							<th key={column.label} scope="col" className="px-4 py-3 font-semibold">
-								{column.label}
-							</th>
-						))}
+						{columns.map(({ label, sortOn }) => {
+							const direction = sortOn && sort?.key === sortOn ? sort.direction : null;
+							return (
+								<th key={label} scope="col" className="px-4 py-3 font-semibold">
+									{sortOn ? (
+										<button
+											type="button"
+											onClick={() => handleSort(sortOn)}
+											className="flex items-center gap-a font-semibold"
+										>
+											{label}
+											<span className={`${direction === "asc" ? "pl-1" : "pr-1 rotate-180"}`}>
+												^
+											</span>
+										</button>
+									) : (
+										label
+									)}
+								</th>
+							);
+						})}
 					</tr>
 				</thead>
 				<tbody className="block lg:table-row-group">
-					{absences.map((absence) => (
+					{rows.map((absence) => (
 						<tr
 							key={absence.id}
 							className="mb-4 block rounded-lg border border-gray-200 py-2 shadow-sm lg:mb-0 lg:table-row lg:rounded-none lg:border-x-0 lg:border-t-0 lg:py-0 lg:shadow-none lg:even:bg-gray-50"
