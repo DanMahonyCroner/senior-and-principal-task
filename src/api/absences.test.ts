@@ -1,7 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { http, HttpResponse } from "msw";
-import { server, API_URL } from "@/test/server";
-import { getAbsences, getConflict } from "@/api/absences";
+import { server } from "@/test/server";
+import { API_URL } from "@/config";
+import { getAbsences, getConflicts } from "@/api/absences";
 
 describe("getAbsences", () => {
 	it("returns absences , mapped for the UI", async () => {
