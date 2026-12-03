@@ -12,7 +12,7 @@ export const absences: AbsenceDTO[] = [
 		id: 1,
 		startDate: "2026-10-01T00:00:00.000Z",
 		days: 3,
-		type: "SICKNESS",
+		absenceType: "SICKNESS",
 		status: true,
 		employee: {
 			id: "e1",
@@ -24,7 +24,7 @@ export const absences: AbsenceDTO[] = [
 		id: 2,
 		startDate: "2026-11-02T00:00:00.000Z",
 		days: 5,
-		type: "ANNUAL_LEAVE",
+		absenceType: "ANNUAL_LEAVE",
 		status: true,
 		employee: {
 			id: "e2",
