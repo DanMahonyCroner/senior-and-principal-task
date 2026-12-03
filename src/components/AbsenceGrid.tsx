@@ -3,19 +3,23 @@ import { format } from "date-fns";
 import { getAbsences } from "@/api/absences";
 import type { Absence, AbsenceType } from "@/types/absence";
 
+// Map absence types to more readable label
 const absenceTypeLabels: Record<AbsenceType, string> = {
 	SICKNESS: "Sickness",
 	ANNUAL_LEAVE: "Annual leave",
 	MEDICAL: "Medical",
 };
 
+// Clean formatting for dates
 const formatDate = (date: Date) => format(date, "d MMM yyyy");
 
+// Type for columns, giving label and how to render
 type Column = {
 	label: string;
 	render: (absence: Absence) => ReactNode;
 };
 
+// Array of columns including renderer
 const columns: Column[] = [
 	{ label: "ID", render: (a) => a.id },
 	{ label: "Employee", render: (a) => a.employeeName },
