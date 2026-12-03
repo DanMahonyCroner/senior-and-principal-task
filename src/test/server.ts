@@ -41,7 +41,7 @@ export const conflictsById: Record<string, boolean> = {
 
 const handlers = [
 	http.get(`${API_URL}/absences`, () => HttpResponse.json(absences)),
-	http.get<{ id: string }>(`${API_URL}/conflicts/:id`, ({ params }) => {
+	http.get<{ id: string }>(`${API_URL}/conflict/:id`, ({ params }) => {
 		const conflicts = conflictsById[params.id];
 
 		if (conflicts === undefined) {
